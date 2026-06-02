@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840" role="img" aria-label="Gentle Theme Studio Obsidian theme customizer preview">
+  <defs>
+    <linearGradient id="page" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff7fb"/>
+      <stop offset="55%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#efe8ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#22223a" flood-opacity=".16"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="840" rx="34" fill="url(#page)"/>
+  <rect x="58" y="54" width="882" height="712" rx="18" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="58" y="54" width="882" height="68" rx="18" fill="#f7fafc"/>
+  <text x="92" y="96" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" font-weight="700" fill="#64748b">Obsidian 外刊精读</text>
+  <rect x="110" y="160" width="720" height="132" rx="10" fill="#fff8e9"/>
+  <path d="M145 246 C205 185,275 205,335 162 M602 246 C662 185,732 205,792 162" fill="none" stroke="#8aa1b7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="360" cy="225" r="28" fill="#f1b45f"/>
+  <circle cx="432" cy="222" r="31" fill="#9ab58c"/>
+  <circle cx="502" cy="224" r="28" fill="#e3a35f"/>
+  <rect x="98" y="342" width="50" height="24" rx="12" fill="#eff8e6" stroke="#8cd145"/>
+  <text x="114" y="360" font-family="SFMono-Regular,Menlo,monospace" font-size="14" font-weight="800" fill="#64bd00">H4</text>
+  <text x="176" y="362" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="32" font-weight="800" fill="#58a100">第一层反差：十天的亲密，和十个月的考验</text>
+  <line x1="176" y1="412" x2="176" y2="502" stroke="#66cb16" stroke-width="4"/>
+  <text x="202" y="438" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" fill="#1f2937">NASA 宇航员在十天太空任务后形容彼此“永远相连”；</text>
+  <text x="202" y="478" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" fill="#1f2937">南极越冬者可能会觉得，十天还太短。</text>
+  <text x="202" y="530" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" font-weight="700" fill="#58a100">短期共同任务：</text>
+  <text x="386" y="530" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" fill="#1f2937">更容易产生兴奋感、使命感和团队认同。</text>
+  <text x="202" y="578" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" font-weight="700" fill="#58a100">长期封闭共处：</text>
+  <text x="386" y="578" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24" fill="#1f2937">会不断消耗耐心、隐私和情绪弹性。</text>
+  <rect x="98" y="644" width="50" height="24" rx="12" fill="#eff8e6" stroke="#8cd145"/>
+  <text x="114" y="662" font-family="SFMono-Regular,Menlo,monospace" font-size="14" font-weight="800" fill="#64bd00">H4</text>
+  <text x="176" y="664" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="32" font-weight="800" fill="#58a100">第二层证据：Concordia 研究站的十个月追踪</text>
+  <rect x="980" y="44" width="360" height="724" rx="22" fill="#fffefe" filter="url(#shadow)"/>
+  <text x="1024" y="96" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="30" font-weight="850" fill="#58a100">Gentle Theme Studio</text>
+  <circle cx="1302" cy="96" r="28" fill="#efe8dd" stroke="#d8c9bd"/>
+  <text x="1287" y="105" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="24">🎨</text>
+  <text x="1024" y="148" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="20" font-weight="800" fill="#64748b">风格</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" font-weight="760" fill="#1f2937">
+    <rect x="1024" y="170" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><circle cx="1045" cy="191" r="10" fill="#0879ee"/><text x="1064" y="198">清晨白瓷</text>
+    <rect x="1188" y="170" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><circle cx="1209" cy="191" r="10" fill="#9a5a22"/><text x="1228" y="198">宣纸书房</text>
+    <rect x="1024" y="228" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><circle cx="1045" cy="249" r="10" fill="#07906f"/><text x="1064" y="256">雾绿备课</text>
+    <rect x="1188" y="228" width="140" height="42" rx="8" fill="#eaf3ff" stroke="#1d67ff" stroke-width="3"/><circle cx="1209" cy="249" r="10" fill="#1d67ff"/><text x="1228" y="256" fill="#1455e8">云水蓝图</text>
+    <rect x="1024" y="286" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><circle cx="1045" cy="307" r="10" fill="#667d92"/><text x="1064" y="314">月白灰阶</text>
+    <rect x="1188" y="286" width="140" height="42" rx="8" fill="#f4efff" stroke="#7c4dcc" stroke-width="3"/><circle cx="1209" cy="307" r="10" fill="#7c4dcc"/><text x="1228" y="314" fill="#6539b8">紫藤札记</text>
+  </g>
+  <text x="1024" y="380" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="20" font-weight="800" fill="#64748b">字体</text>
+  <rect x="1024" y="404" width="140" height="42" rx="8" fill="#f1e7ff" stroke="#8bd018" stroke-width="2"/>
+  <text x="1072" y="431" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" font-weight="800" fill="#58c400">系统清爽</text>
+  <rect x="1188" y="404" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/>
+  <text x="1235" y="431" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" font-weight="800" fill="#1f2937">中文长文</text>
+  <text x="1024" y="498" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="20" font-weight="800" fill="#64748b">底色</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="17" font-weight="760" fill="#1f2937">
+    <rect x="1024" y="520" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1076" y="547">随方案</text>
+    <rect x="1188" y="520" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1240" y="547">无底色</text>
+    <rect x="1024" y="578" width="140" height="42" rx="8" fill="#f1e7ff" stroke="#8bd018" stroke-width="2"/><text x="1084" y="605" fill="#58c400">白瓷</text>
+    <rect x="1188" y="578" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1240" y="605">暖象牙</text>
+    <rect x="1024" y="636" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1076" y="663">云水蓝</text>
+    <rect x="1188" y="636" width="140" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1238" y="663">月白灰</text>
+  </g>
+  <path d="M950 180 L1000 148 M942 408 L1000 408 M942 552 L1000 552" stroke="#ff7a00" stroke-width="10" stroke-linecap="round"/>
+</svg>

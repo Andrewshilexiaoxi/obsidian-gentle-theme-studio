@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-label="Gentle Theme Studio customization controls">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#fff3fa"/>
+      <stop offset="100%" stop-color="#eef5ff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#1f2937" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="1440" height="760" rx="32" fill="url(#bg)"/>
+  <rect x="74" y="64" width="760" height="620" rx="18" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="112" y="122" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="30" font-weight="850" fill="#334155">正文即时预览</text>
+  <text x="112" y="166" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="19" fill="#64748b">标题层级、引用、Callout、表格、加粗文本都会跟随组合实时变化。</text>
+  <rect x="112" y="220" width="48" height="24" rx="12" fill="#ecfdf5" stroke="#22c55e"/>
+  <text x="126" y="238" font-family="SFMono-Regular,Menlo,monospace" font-size="14" font-weight="800" fill="#16a34a">H2</text>
+  <text x="178" y="242" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="34" font-weight="850" fill="#166534">外刊结构分析：观点、证据与转折</text>
+  <rect x="178" y="292" width="560" height="92" rx="8" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <line x1="200" y1="312" x2="200" y2="366" stroke="#22c55e" stroke-width="4"/>
+  <text x="224" y="330" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="20" fill="#1f2937">“短期任务制造亲密，长期封闭考验边界。”</text>
+  <text x="224" y="362" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#64748b">— The Economist</text>
+  <rect x="178" y="430" width="560" height="152" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="178" y="430" width="560" height="42" rx="10" fill="#eaf7e4"/>
+  <text x="204" y="458" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" font-weight="800" fill="#166534">元素</text>
+  <text x="404" y="458" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" font-weight="800" fill="#166534">变化</text>
+  <text x="204" y="512" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#1f2937">标题</text>
+  <text x="404" y="512" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#1f2937">H1-H6 显性角标与字号阶梯</text>
+  <text x="204" y="552" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#1f2937">表格</text>
+  <text x="404" y="552" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#1f2937">随风格改变边框、底色和重点层级</text>
+  <rect x="898" y="64" width="410" height="620" rx="22" fill="#fffefe" filter="url(#shadow)"/>
+  <text x="940" y="116" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="29" font-weight="850" fill="#58a100">自由搭配</text>
+  <text x="940" y="154" font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif" font-size="18" fill="#64748b">风格、字体、底色、主题色、阅读参数都能组合。</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Noto Sans SC',sans-serif">
+    <text x="940" y="214" font-size="20" font-weight="800" fill="#64748b">主题色</text>
+    <rect x="940" y="236" width="142" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="993" y="263" font-size="18" font-weight="760" fill="#1f2937">深海蓝</text>
+    <rect x="1100" y="236" width="142" height="42" rx="8" fill="#e9e1d4" stroke="#cfc4b6"/><text x="1153" y="263" font-size="18" font-weight="760" fill="#1f2937">松石绿</text>
+    <rect x="940" y="294" width="142" height="42" rx="8" fill="#f0ffe8" stroke="#69cf00" stroke-width="2"/><text x="993" y="321" font-size="18" font-weight="800" fill="#58c400">自定义</text>
+    <circle cx="1168" cy="315" r="17" fill="#64d300" stroke="#48a800"/>
+    <text x="940" y="392" font-size="20" font-weight="800" fill="#64748b">阅读</text>
+    <rect x="940" y="418" width="272" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="962" y="457" font-size="18" font-weight="760" fill="#64748b">字号</text>
+    <text x="1170" y="457" font-size="18" font-weight="760" fill="#64748b">18px</text>
+    <line x1="962" y1="472" x2="1192" y2="472" stroke="#d5dce6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1080" cy="472" r="12" fill="#fff" stroke="#c9bfae" stroke-width="2"/>
+    <rect x="940" y="512" width="272" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="962" y="551" font-size="18" font-weight="760" fill="#64748b">行高</text>
+    <text x="1170" y="551" font-size="18" font-weight="760" fill="#64748b">1.65</text>
+    <line x1="962" y1="566" x2="1192" y2="566" stroke="#d5dce6" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1050" cy="566" r="12" fill="#fff" stroke="#c9bfae" stroke-width="2"/>
+  </g>
+  <path d="M842 250 L900 214 M842 436 L900 420 M842 548 L900 536" stroke="#ff7a00" stroke-width="10" stroke-linecap="round"/>
+</svg>

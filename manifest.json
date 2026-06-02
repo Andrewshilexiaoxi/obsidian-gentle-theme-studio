@@ -1,0 +1,10 @@
+{
+  "id": "gentle-theme-studio",
+  "name": "Gentle Theme Studio",
+  "version": "0.1.8",
+  "minAppVersion": "0.15.0",
+  "description": "Curated Obsidian visual profiles for comfortable writing, reading, teaching, and research.",
+  "author": "Andrew",
+  "authorUrl": "https://github.com/Andrewshilexiaoxi",
+  "isDesktopOnly": false
+}
