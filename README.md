@@ -1,36 +1,71 @@
 # Gentle Theme Studio
 
-> 一个为 Obsidian 打造的主题风格工坊。它不是单一主题，而是一套可以自由组合的阅读、写作和外刊精读视觉系统。
+> 不必更换整个 Obsidian 主题，也能为正在阅读和写作的正文，随时换上一套舒服、清晰、有气质的视觉风格。
 
-![Gentle Theme Studio overview](assets/gentle-theme-studio-hero.svg)
+![Gentle Theme Studio 宣纸书房实时预览](assets/screenshots/style-rice-paper.jpg)
 
-## 为什么做这个插件
+## 为什么值得试试
 
-很多 Obsidian 主题很好看，但一旦想同时调整风格、字体、底色、主题色、标题层级、引用、Callout、表格和阅读参数，就需要反复改 CSS snippet。
+Obsidian 的主题通常一次决定整个界面，但真正需要长时间面对的，往往只是正文。
 
-Gentle Theme Studio 把这些选择做成了一个可视化面板：点击右上角的调色按钮，就能在当前正文旁边打开长条设置面板，实时切换组合效果。
+Gentle Theme Studio 把注意力留给内容：点击右侧边栏顶部的小调色盘，即可打开实时预览面板。你可以一边阅读或写作，一边切换正文风格、字体、底色、主题色和阅读参数，所有变化立即可见。
 
-## 核心特点
+- **正文优先**：主要美化编辑区与阅读区，不打扰侧边栏和常用插件。
+- **实时预览**：无需反复进入设置页，点击顶部图标即可边看边调。
+- **风格与字体完全解耦**：喜欢宣纸配色，也可以继续使用系统字体。
+- **8 套正文风格**：从清晨白瓷、宣纸书房到夜读墨色与深蓝稿纸。
+- **5 种字体组合**：系统清爽、温润宋体、编辑衬线、学术混排、楷体札记。
+- **自由配色**：内置底色与主题色，也支持自定义颜色。
+- **细节一起变化**：标题、链接、引用、Callout、表格、列表、代码块、标签与选区均会协调变化。
+- **可导出 CSS snippet**：满意的组合可以独立保存，停用插件后仍可使用。
 
-- **Obsidian 主题风格插件**：直接作用于 Obsidian 的编辑区、阅读区和常用 Markdown 元素。
-- **风格、字体、底色、主题色自由搭配**：不是固定主题包，而是可以组合出很多套视觉方案。
-- **高度自定义**：支持字号、行高、段落间距、标题粗细、侧边栏柔化、作用范围、自定义底色和自定义主题色。
-- **适合长期阅读和外刊精读**：强调舒展、浅色、清晰、护眼，避免刺眼的大面积高饱和色。
-- **正文元素一起变化**：标题、加粗、引用、Callout、表格、列表、代码块、标签、选区都会跟随风格与主题色变化。
-- **标题层级显性化**：H1 到 H6 拥有清晰的字号阶梯，并在左侧显示层级角标，便于阅读长文结构。
-- **可导出 CSS snippet**：当前组合可以导出为 `.obsidian/snippets/gentle-theme-studio-current.css`，停用插件后也能保留样式。
+## 一键切换正文气质
 
-## 界面预览
+风格负责颜色、层次与正文元素的表现；字体只由字体选项控制。切换风格时，不会再悄悄改变你喜欢的字体。
 
-![Customization panel](assets/gentle-theme-studio-customization.svg)
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/style-morning-porcelain.jpg" alt="清晨白瓷"><br><b>清晨白瓷</b>：明亮、干净、通用</td>
+    <td width="50%"><img src="assets/screenshots/style-rice-paper.jpg" alt="宣纸书房"><br><b>宣纸书房</b>：温润、纸感、适合长文</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/style-mist-green.jpg" alt="雾绿备课"><br><b>雾绿备课</b>：舒缓、清新、适合教学</td>
+    <td width="50%"><img src="assets/screenshots/style-cloud-blue.jpg" alt="云水蓝图"><br><b>云水蓝图</b>：冷静、结构化、适合分析</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/style-moon-gray.jpg" alt="月白灰阶"><br><b>月白灰阶</b>：克制、专注、层次清晰</td>
+    <td width="50%"><img src="assets/screenshots/style-wisteria.jpg" alt="紫藤札记"><br><b>紫藤札记</b>：轻柔、文艺、适合摘录</td>
+  </tr>
+</table>
 
-右侧快速面板可以直接调节：
+另外还内置适合夜间写作的 **松烟墨色**，以及适合论文与研究札记的 **深蓝稿纸**。
 
-- 风格：8 套不同气质的正文版式
-- 字体：系统清爽、中文长文、编辑部、学术理性、代码友好
-- 底色：随方案、无底色、白瓷、暖象牙、宣纸米、雾绿、云水蓝、月白灰、夜读墨、深蓝稿纸、自定义
-- 主题色：随方案、深海蓝、松石绿、葡萄紫、枫叶橙、玫瑰红、石板灰、墨黑、自定义
-- 阅读：字号、行高、段落间距
+## 字体由你单独决定
+
+颜色风格与字体互不绑定。先选一套喜欢的正文气质，再挑最适合当前内容的字体。
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/font-warm-song.jpg" alt="温润宋体"><br><b>温润宋体</b>：适合中文长文与深度阅读</td>
+    <td width="50%"><img src="assets/screenshots/font-editorial-serif.jpg" alt="编辑衬线"><br><b>编辑衬线</b>：中英文混排更有刊物感</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/font-academic-mix.jpg" alt="学术混排"><br><b>学术混排</b>：正文理性，标题更有层次</td>
+    <td width="50%"><img src="assets/screenshots/font-kaiti-notes.jpg" alt="楷体札记"><br><b>楷体札记</b>：适合摘录、随笔与个人札记</td>
+  </tr>
+</table>
+
+默认的 **系统清爽** 保持 Obsidian 熟悉、稳定、耐看的系统字体体验。
+
+## 底色与主题色，随心搭配
+
+![自定义正文底色与主题色](assets/screenshots/custom-colors.jpg)
+
+除了随风格自动搭配，你还可以单独选择或自定义：
+
+- 底色：无底色、白瓷、暖象牙、宣纸米、雾绿、云水蓝、月白灰、夜读墨、深蓝稿纸。
+- 主题色：深海蓝、松石绿、葡萄紫、枫叶橙、玫瑰红、石板灰、墨黑。
+- 阅读参数：字号、行高、段落间距。
 
 ## 内置风格
 
@@ -45,71 +80,52 @@ Gentle Theme Studio 把这些选择做成了一个可视化面板：点击右上
 | 松烟墨色 | 夜读、沉稳、不刺眼 | 夜间写作、长时间编辑、暗色阅读 |
 | 深蓝稿纸 | 学术、深读、稳重 | 论文阅读、研究札记、严肃主题 |
 
-## 元素会怎么变化
+## 使用方式
 
-Gentle Theme Studio 不只是换背景色。不同组合会影响 Obsidian 中常见的 Markdown 元素：
+1. 点击右侧边栏顶部插件区的调色盘图标。
+2. 在实时预览面板中选择风格、字体、底色、主题色和阅读参数。
+3. 当前正文会立即变化，方便直接比较。
+4. 点击面板底部的 `打开完整设置` 可进入完整设置页。
+5. 点击 `导出 CSS` 可保存当前组合。
 
-- 标题：H1-H6 字号递减，左侧显示层级角标。
-- 引用：可以呈现原文引用、摘录卡片、讲义重点等不同气质。
-- Callout：跟随风格变成分析卡片、备课重点、札记卡片或夜读提示。
-- 表格：表头、边框、斑马纹和强调色会随主题变化。
-- 加粗和高亮：跟随主题色，让重点更明确。
-- 标签和链接：使用统一主题色体系。
-- 深色底色：自动切换高对比文字，避免正文不可读。
+## 安装
 
-## 安装方法
+### 使用 BRAT
+
+1. 安装并启用 Obsidian 插件 [BRAT](https://github.com/TfTHacker/obsidian42-brat)。
+2. 选择 `Add a beta plugin`。
+3. 输入：
+
+```text
+Andrewshilexiaoxi/obsidian-gentle-theme-studio
+```
 
 ### 手动安装
 
-1. 下载本仓库。
-2. 将整个文件夹放到你的 Obsidian vault：
+1. 下载本仓库中的 `manifest.json`、`main.js` 和 `styles.css`。
+2. 将文件放入：
 
 ```text
 .obsidian/plugins/obsidian-gentle-theme-studio/
 ```
 
-3. 确认文件夹里至少包含：
-
-```text
-manifest.json
-main.js
-styles.css
-```
-
-4. 打开 Obsidian，进入 `设置 -> 第三方插件`。
-5. 关闭安全模式，并启用 `Gentle Theme Studio`。
-
-### 更新插件
-
-用新版本的 `manifest.json`、`main.js`、`styles.css` 覆盖旧文件，然后在 Obsidian 里关闭再重新启用插件。
-
-## 使用方式
-
-1. 启用插件后，右上角会出现一个圆形调色按钮。
-2. 这个按钮可以拖动，插件会记住位置。
-3. 点击按钮，右侧会弹出快速设置面板。
-4. 选择风格、字体、底色、主题色和阅读参数。
-5. 中心正文会实时变化，便于直接比较。
-6. 如果想保留当前组合，可以点击 `导出 CSS`。
+3. 在 Obsidian 的 `设置 -> 第三方插件` 中启用 `Gentle Theme Studio`。
 
 ## 适合谁
 
-- 经常在 Obsidian 里做外刊精读的人
-- 需要长期备课、整理讲义和学生错题的人
-- 喜欢 Markdown，但希望正文更有设计感的人
-- 想要浅色、舒展、舒服、护眼主题的人
-- 想自由搭配配色、字体、底色和阅读参数的人
+- 经常进行外刊精读、长文阅读或论文整理的人。
+- 需要长期备课、整理讲义和学生错题的老师。
+- 喜欢当前 Obsidian 界面，但想让正文更有设计感的人。
+- 希望自由组合配色、字体和阅读参数的人。
 
 ## 文件说明
 
 ```text
 manifest.json  # Obsidian 插件清单
 main.js        # 插件逻辑和主题注入
-styles.css     # 设置页与快速面板样式
-assets/        # README 展示图
+styles.css     # 设置页与实时预览面板样式
+assets/        # README 展示图片
 ```
-
-`data.json` 是个人本地设置文件，已经被 `.gitignore` 排除，不会提交到仓库。
 
 ## License
 

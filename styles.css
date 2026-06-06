@@ -186,45 +186,44 @@
   }
 }
 
-.gts-floating-button {
-  position: fixed;
-  z-index: 1000;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 50%;
-  background: var(--background-primary);
-  color: var(--text-normal);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
-  cursor: grab;
-  display: grid;
-  place-items: center;
-  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+.gts-top-action {
+  flex: 0 0 32px;
+  align-self: center;
+  box-sizing: border-box;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  margin: 0 1px;
+  padding: 6px;
+  border-radius: var(--radius-s);
+  color: var(--icon-color);
 }
 
-.gts-floating-button:hover {
-  transform: translateY(-1px);
-  border-color: var(--interactive-accent);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.22);
+.gts-top-action svg {
+  width: 18px;
+  height: 18px;
 }
 
-.gts-floating-button.is-dragging {
-  cursor: grabbing;
-  transform: scale(1.04);
+.gts-top-action:hover,
+.gts-top-action.is-active {
+  color: var(--icon-color-hover);
+  background: var(--background-modifier-hover);
 }
 
-.gts-floating-button span {
-  font-size: 20px;
-  line-height: 1;
+.gts-top-action.is-active {
+  color: var(--interactive-accent);
 }
 
 .gts-drawer {
   position: fixed;
   z-index: 999;
-  top: 0;
+  top: var(--header-height, 40px);
   right: 0;
   width: min(390px, calc(100vw - 18px));
-  height: 100vh;
+  height: calc(100vh - var(--header-height, 40px));
   padding: 16px;
   border-left: 1px solid var(--background-modifier-border);
   background: color-mix(in srgb, var(--background-primary) 94%, transparent);

@@ -1,8 +1,8 @@
-const { Plugin, PluginSettingTab, Setting, Notice, normalizePath } = require('obsidian');
+const { Plugin, PluginSettingTab, Setting, Notice, normalizePath, setIcon } = require('obsidian');
 
 const STYLE_ID = 'gentle-theme-studio-style';
 const BODY_CLASS = 'gts-enabled';
-const FLOATING_BUTTON_ID = 'gentle-theme-studio-floating-button';
+const TOP_ACTION_ID = 'gentle-theme-studio-top-action';
 const DRAWER_ID = 'gentle-theme-studio-drawer';
 
 const STYLE_PROFILES = {
@@ -50,18 +50,18 @@ const STYLE_PROFILES = {
     bestFor: '备课、学生错题、长期阅读',
     variant: 'lesson',
     contentWidth: 880,
-    background: '#F5FAF6',
-    secondary: '#EDF5EF',
-    surface: '#FFFFFF',
-    text: '#26332D',
-    muted: '#66746C',
-    faint: '#98A69D',
-    border: '#D9E7DD',
-    accent: '#16856A',
-    accentSoft: '#DDF2EA',
-    selection: '#CFEDE3',
-    codeBg: '#EEF6F1',
-    calloutBg: '#EFF8F3',
+    background: '#EAF5EE',
+    secondary: '#DDEDE3',
+    surface: '#F7FCF9',
+    text: '#20362B',
+    muted: '#526B5E',
+    faint: '#82998D',
+    border: '#C4DDCD',
+    accent: '#087A5B',
+    accentSoft: '#CDE9DA',
+    selection: '#B9E2CF',
+    codeBg: '#DDEFE5',
+    calloutBg: '#D8EEE2',
   },
   cloudBlueKnowledge: {
     label: '云水蓝图',
@@ -88,18 +88,18 @@ const STYLE_PROFILES = {
     bestFor: '深度思考、任务管理、研究笔记',
     variant: 'focus',
     contentWidth: 720,
-    background: '#F7F7F4',
-    secondary: '#EFEFED',
-    surface: '#FFFFFF',
-    text: '#222222',
-    muted: '#6B6E72',
-    faint: '#A0A3A7',
-    border: '#DEDFDA',
-    accent: '#64748B',
-    accentSoft: '#E8ECEF',
-    selection: '#E1E7EC',
-    codeBg: '#EFEFED',
-    calloutBg: '#F3F4F1',
+    background: '#EDF1F5',
+    secondary: '#E1E6EC',
+    surface: '#F8FAFC',
+    text: '#202833',
+    muted: '#596675',
+    faint: '#8995A3',
+    border: '#C9D1DB',
+    accent: '#536B86',
+    accentSoft: '#D8E0E9',
+    selection: '#C8D5E3',
+    codeBg: '#DFE6ED',
+    calloutBg: '#E3E9F0',
   },
   wisteriaJournal: {
     label: '紫藤札记',
@@ -168,27 +168,27 @@ const FONT_PRESETS = {
     mono: "'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
   },
   chineseLongform: {
-    label: '中文长文',
+    label: '温润宋体',
     body: "'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif",
     heading: "'Noto Serif SC', 'Songti SC', 'STSong', serif",
     mono: "'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
   },
   editorialSerif: {
-    label: '编辑部',
-    body: "'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif",
-    heading: "'Cormorant Garamond', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif",
+    label: '编辑衬线',
+    body: "Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif",
+    heading: "Georgia, 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif",
     mono: "'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
   },
   academic: {
-    label: '学术理性',
+    label: '学术混排',
     body: "'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', sans-serif",
     heading: "'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', serif",
     mono: "'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace",
   },
   codeFriendly: {
-    label: '代码友好',
-    body: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', sans-serif",
-    heading: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', sans-serif",
+    label: '楷体札记',
+    body: "'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif",
+    heading: "'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif",
     mono: "'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace",
   },
 };
@@ -199,9 +199,9 @@ const BACKGROUND_PRESETS = {
   porcelain: { label: '白瓷', color: '#FFFFFF' },
   ivory: { label: '暖象牙', color: '#FFFDF6' },
   rice: { label: '宣纸米', color: '#FAF6EA' },
-  mist: { label: '雾绿', color: '#F5FAF6' },
+  mist: { label: '雾绿', color: '#EAF5EE' },
   cloud: { label: '云水蓝', color: '#F5F9FF' },
-  moon: { label: '月白灰', color: '#F7F7F4' },
+  moon: { label: '月白灰', color: '#EDF1F5' },
   pine: { label: '夜读墨', color: '#1F2320' },
   manuscript: { label: '深蓝稿纸', color: '#182033' },
 };
@@ -305,23 +305,14 @@ const DEFAULT_SETTINGS = {
   lineHeight: 1.85,
   paragraphGap: 0.9,
   headingWeight: 720,
-  softenSidebars: true,
-  styleScope: 'all',
   drawerOpen: false,
-  floatingButton: {
-    top: 82,
-    right: 22,
-  },
 };
 
 module.exports = class GentleThemeStudioPlugin extends Plugin {
   async onload() {
     this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    this.settings.drawerOpen = false;
     this.addSettingTab(new GentleThemeStudioSettingTab(this.app, this));
-
-    this.addRibbonIcon('palette', 'Gentle Theme Studio', () => {
-      this.openSettings();
-    });
 
     this.addCommand({
       id: 'open-gentle-theme-studio',
@@ -346,10 +337,14 @@ module.exports = class GentleThemeStudioPlugin extends Plugin {
     });
 
     this.applyTheme();
-    this.renderFloatingControls();
+    this.removeFloatingControls();
+    this.app.workspace.onLayoutReady(() => this.installTopAction());
+    this.registerEvent(this.app.workspace.on('layout-change', () => this.installTopAction()));
+    this.registerEvent(this.app.workspace.on('active-leaf-change', () => this.installTopAction()));
   }
 
   onunload() {
+    this.removeTopAction();
     this.removeFloatingControls();
     this.removeTheme();
   }
@@ -399,21 +394,6 @@ module.exports = class GentleThemeStudioPlugin extends Plugin {
 
   buildThemeCss(selector = `body.${BODY_CLASS}`) {
     const t = this.getResolvedTokens();
-    const sidebarCss = this.settings.softenSidebars ? `
-${selector} .workspace-ribbon,
-${selector} .workspace-split.mod-left-split,
-${selector} .workspace-split.mod-right-split,
-${selector} .mod-root .workspace-tab-header-container {
-  background: var(--gts-secondary) !important;
-}
-${selector} .nav-file-title.is-active,
-${selector} .nav-folder-title.is-active {
-  background: var(--gts-accent-soft) !important;
-  color: var(--gts-text) !important;
-}
-` : '';
-
-    const editorOnly = this.settings.styleScope === 'editor';
     const profileCss = this.buildProfileCss(selector, t);
     const headingLevelCss = this.buildHeadingLevelCss(selector);
     const rootVars = `
@@ -439,45 +419,23 @@ ${selector} {
   --gts-line-height: ${t.lineHeight};
   --gts-paragraph-gap: ${t.paragraphGap}em;
   --gts-heading-weight: ${t.headingWeight};
-  --background-primary: var(--gts-bg);
-  --background-secondary: var(--gts-secondary);
-  --background-primary-alt: var(--gts-surface);
-  --background-secondary-alt: var(--gts-secondary);
-  --background-modifier-border: var(--gts-border);
-  --background-modifier-hover: var(--gts-accent-soft);
-  --background-modifier-active: var(--gts-accent-soft);
-  --text-normal: var(--gts-text);
-  --text-muted: var(--gts-muted);
-  --text-faint: var(--gts-faint);
-  --text-accent: var(--gts-accent);
-  --text-accent-hover: var(--gts-accent);
-  --interactive-accent: var(--gts-accent);
-  --interactive-accent-hover: var(--gts-accent);
-  --link-color: var(--gts-accent);
-  --link-color-hover: var(--gts-accent);
-  --tag-background: var(--gts-accent-soft);
-  --tag-color: var(--gts-accent);
-  --bold-color: color-mix(in srgb, var(--gts-accent) 82%, var(--gts-text));
-  --h1-color: color-mix(in srgb, var(--gts-accent) 68%, var(--gts-text));
-  --h2-color: color-mix(in srgb, var(--gts-accent) 76%, var(--gts-text));
-  --h3-color: color-mix(in srgb, var(--gts-accent) 70%, var(--gts-text));
-  --h4-color: color-mix(in srgb, var(--gts-accent) 58%, var(--gts-text));
-  --h5-color: color-mix(in srgb, var(--gts-accent) 48%, var(--gts-text));
-  --h6-color: color-mix(in srgb, var(--gts-accent) 40%, var(--gts-muted));
+  --gts-bold-color: color-mix(in srgb, var(--gts-accent) 82%, var(--gts-text));
+  --gts-h1-color: color-mix(in srgb, var(--gts-accent) 68%, var(--gts-text));
+  --gts-h2-color: color-mix(in srgb, var(--gts-accent) 76%, var(--gts-text));
+  --gts-h3-color: color-mix(in srgb, var(--gts-accent) 70%, var(--gts-text));
+  --gts-h4-color: color-mix(in srgb, var(--gts-accent) 58%, var(--gts-text));
+  --gts-h5-color: color-mix(in srgb, var(--gts-accent) 48%, var(--gts-text));
+  --gts-h6-color: color-mix(in srgb, var(--gts-accent) 40%, var(--gts-muted));
   --gts-h1-size: calc(var(--gts-font-size) * 2.05);
   --gts-h2-size: calc(var(--gts-font-size) * 1.68);
   --gts-h3-size: calc(var(--gts-font-size) * 1.38);
   --gts-h4-size: calc(var(--gts-font-size) * 1.18);
   --gts-h5-size: calc(var(--gts-font-size) * 1.04);
   --gts-h6-size: calc(var(--gts-font-size) * 0.94);
-  --font-text-theme: var(--gts-font-text);
-  --font-interface-theme: var(--gts-font-text);
-  --font-monospace-theme: var(--gts-font-mono);
 }
 `;
 
     return `${rootVars}
-${editorOnly ? '' : sidebarCss}
 ${selector} .markdown-source-view,
 ${selector} .markdown-preview-view,
 ${selector} .markdown-preview-view.markdown-rendered,
@@ -517,37 +475,37 @@ ${selector} .cm-header {
 }
 ${selector} .markdown-preview-view h1,
 ${selector} .cm-header-1 {
-  color: var(--h1-color) !important;
+  color: var(--gts-h1-color) !important;
   font-size: var(--gts-h1-size) !important;
   line-height: 1.22;
 }
 ${selector} .markdown-preview-view h2,
 ${selector} .cm-header-2 {
-  color: var(--h2-color) !important;
+  color: var(--gts-h2-color) !important;
   font-size: var(--gts-h2-size) !important;
   line-height: 1.28;
 }
 ${selector} .markdown-preview-view h3,
 ${selector} .cm-header-3 {
-  color: var(--h3-color) !important;
+  color: var(--gts-h3-color) !important;
   font-size: var(--gts-h3-size) !important;
   line-height: 1.34;
 }
 ${selector} .markdown-preview-view h4,
 ${selector} .cm-header-4 {
-  color: var(--h4-color) !important;
+  color: var(--gts-h4-color) !important;
   font-size: var(--gts-h4-size) !important;
   line-height: 1.4;
 }
 ${selector} .markdown-preview-view h5,
 ${selector} .cm-header-5 {
-  color: var(--h5-color) !important;
+  color: var(--gts-h5-color) !important;
   font-size: var(--gts-h5-size) !important;
   line-height: 1.45;
 }
 ${selector} .markdown-preview-view h6,
 ${selector} .cm-header-6 {
-  color: var(--h6-color) !important;
+  color: var(--gts-h6-color) !important;
   font-size: var(--gts-h6-size) !important;
   line-height: 1.5;
   text-transform: uppercase;
@@ -559,7 +517,7 @@ ${selector} .markdown-preview-view h2 {
 ${selector} .markdown-preview-view strong,
 ${selector} .cm-strong,
 ${selector} .cm-formatting-strong {
-  color: var(--bold-color) !important;
+  color: var(--gts-bold-color) !important;
   font-weight: 760;
 }
 ${selector} .markdown-preview-view em,
@@ -582,36 +540,37 @@ ${selector} .markdown-preview-view blockquote {
   color: var(--gts-text);
   padding: 0.75em 1em;
 }
-${selector} .callout {
+${selector} .markdown-preview-view .callout {
   background: var(--gts-callout-bg);
   border-color: var(--gts-border);
   border-radius: 8px;
 }
-${selector} .callout-title,
-${selector} .callout-icon {
+${selector} .markdown-preview-view .callout-title,
+${selector} .markdown-preview-view .callout-icon {
   color: var(--gts-accent);
 }
-${selector} a,
+${selector} .markdown-preview-view a,
 ${selector} .cm-link,
 ${selector} .cm-url,
 ${selector} .internal-link {
   color: var(--gts-accent) !important;
 }
-${selector} code,
+${selector} .markdown-preview-view code,
 ${selector} .cm-inline-code {
   background: var(--gts-code-bg) !important;
   color: var(--gts-text) !important;
   border-radius: 4px;
   font-family: var(--gts-font-mono) !important;
 }
-${selector} pre,
+${selector} .markdown-preview-view pre,
 ${selector} .HyperMD-codeblock,
-${selector} .markdown-preview-view pre {
+${selector} .markdown-source-view pre {
   background: var(--gts-code-bg) !important;
   border: 1px solid var(--gts-border);
   border-radius: 8px;
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag,
+${selector} .markdown-source-view .tag {
   background: var(--gts-accent-soft);
   color: var(--gts-accent);
   border: 1px solid var(--gts-border);
@@ -620,21 +579,23 @@ ${selector} .markdown-preview-view hr {
   border: 0;
   border-top: 1px solid var(--gts-border);
 }
-${selector} input[type='checkbox'] {
+${selector} .markdown-preview-view input[type='checkbox'],
+${selector} .markdown-source-view input[type='checkbox'] {
   accent-color: var(--gts-accent);
 }
-${selector} ::selection,
+${selector} .markdown-preview-view ::selection,
+${selector} .markdown-source-view ::selection,
 ${selector} .cm-selectionBackground {
   background: var(--gts-selection) !important;
 }
-${selector} table {
+${selector} .markdown-preview-view table {
   border-color: var(--gts-border);
 }
-${selector} th {
+${selector} .markdown-preview-view th {
   background: var(--gts-accent-soft);
 }
-${selector} td,
-${selector} th {
+${selector} .markdown-preview-view td,
+${selector} .markdown-preview-view th {
   border-color: var(--gts-border);
 }
 ${profileCss}
@@ -847,10 +808,6 @@ ${selector} .markdown-preview-view .task-list-item-checkbox {
 }
 `,
       paper: `
-${selector} .markdown-preview-view,
-${selector} .cm-content {
-  font-family: 'Noto Serif SC', 'Songti SC', Georgia, serif !important;
-}
 ${selector} .markdown-preview-view {
   padding: 38px 42px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gts-border) 80%, transparent);
@@ -902,7 +859,7 @@ ${selector} .markdown-preview-view hr {
   margin: 2.6em auto;
   border-top: 1px solid var(--gts-accent);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 0;
   border-width: 0 0 1px;
   background: transparent;
@@ -937,7 +894,7 @@ ${selector} .markdown-preview-view li::marker {
   color: var(--gts-accent);
   font-weight: 700;
 }
-${selector} .callout,
+${selector} .markdown-preview-view .callout,
 ${selector} .markdown-preview-view blockquote {
   border-left-width: 6px;
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
@@ -963,7 +920,7 @@ ${selector} .markdown-preview-view hr {
   border-radius: 999px;
   background: linear-gradient(to right, var(--gts-accent), var(--gts-accent-soft));
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 6px;
   font-weight: 650;
 }
@@ -1029,13 +986,13 @@ ${selector} .markdown-preview-view blockquote::before {
   font-weight: 700;
   letter-spacing: 0.06em;
 }
-${selector} .callout {
+${selector} .markdown-preview-view .callout {
   border-left: 8px solid var(--gts-accent);
   border-radius: 4px;
   background: color-mix(in srgb, var(--gts-callout-bg) 78%, var(--gts-bg));
   box-shadow: none;
 }
-${selector} .callout-title {
+${selector} .markdown-preview-view .callout-title {
   border-bottom: 1px solid color-mix(in srgb, var(--gts-accent) 22%, transparent);
   padding-bottom: 0.35em;
 }
@@ -1057,7 +1014,7 @@ ${selector} .markdown-preview-view hr {
   border: 0;
   background: linear-gradient(to right, var(--gts-accent), transparent);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 4px;
   font-weight: 650;
 }
@@ -1094,7 +1051,7 @@ ${selector} .markdown-preview-view blockquote {
   background: transparent;
   color: var(--gts-muted);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 3px;
 }
 ${selector} .markdown-preview-view strong {
@@ -1195,16 +1152,16 @@ ${selector} .markdown-preview-view blockquote::before {
   font-size: 2.2em;
   line-height: 0.9;
 }
-${selector} .callout {
+${selector} .markdown-preview-view .callout {
   border: 1px solid color-mix(in srgb, var(--gts-accent) 18%, var(--gts-border));
   border-radius: 18px;
   background: color-mix(in srgb, var(--gts-callout-bg) 88%, var(--gts-bg));
   box-shadow: 0 10px 24px rgba(124, 77, 204, 0.1);
 }
-${selector} .callout-title {
+${selector} .markdown-preview-view .callout-title {
   color: var(--gts-accent);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 999px;
   box-shadow: 0 3px 8px rgba(124, 77, 204, 0.1);
 }
@@ -1255,7 +1212,7 @@ ${selector} .markdown-preview-view h2 {
   border-left: 3px solid var(--gts-accent);
 }
 ${selector} .markdown-preview-view pre,
-${selector} code,
+${selector} .markdown-preview-view code,
 ${selector} .cm-inline-code {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--gts-accent) 16%, transparent);
 }
@@ -1263,7 +1220,7 @@ ${selector} .markdown-preview-view blockquote {
   border-left-color: var(--gts-accent);
   background: color-mix(in srgb, var(--gts-callout-bg) 84%, black);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gts-accent) 34%, transparent);
 }
 ${selector} .markdown-preview-view strong {
@@ -1290,13 +1247,11 @@ ${selector} .markdown-preview-view {
 }
 ${selector} .markdown-preview-view h1 {
   text-align: center;
-  font-family: 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif !important;
   font-size: 2.15em;
 }
 ${selector} .markdown-preview-view h2 {
   counter-increment: gts-h2;
   border-bottom: 1px double var(--gts-border);
-  font-family: 'Source Han Serif SC', 'Noto Serif SC', Georgia, serif !important;
 }
 ${selector} .markdown-preview-view h2::before {
   content: "§ " counter(gts-h2) " ";
@@ -1306,7 +1261,7 @@ ${selector} .markdown-preview-view table {
   border-collapse: separate;
   border-spacing: 0;
 }
-${selector} .callout,
+${selector} .markdown-preview-view .callout,
 ${selector} .markdown-preview-view blockquote {
   border: 1px solid var(--gts-border);
   border-left: 5px solid var(--gts-accent);
@@ -1323,7 +1278,7 @@ ${selector} .markdown-preview-view th {
 ${selector} .markdown-preview-view hr {
   border-top: 3px double var(--gts-accent);
 }
-${selector} .tag {
+${selector} .markdown-preview-view .tag {
   border-radius: 2px;
   font-family: var(--gts-font-mono);
 }
@@ -1356,88 +1311,54 @@ ${selector} .markdown-preview-view pre {
     if (removeClass) document.body.classList.remove(BODY_CLASS);
   }
 
-  renderFloatingControls() {
-    this.removeFloatingControls();
+  installTopAction() {
+    if (document.getElementById(TOP_ACTION_ID)) return;
+
+    const target = document.querySelector('.workspace-split.mod-right-split .workspace-tab-header-container-inner');
+    if (!target) return;
 
     const button = document.createElement('button');
-    button.id = FLOATING_BUTTON_ID;
-    button.className = 'gts-floating-button';
+    button.id = TOP_ACTION_ID;
+    button.className = 'clickable-icon gts-top-action';
     button.type = 'button';
-    button.setAttribute('aria-label', 'Gentle Theme Studio');
-    button.title = 'Gentle Theme Studio';
-    button.innerHTML = '<span>🎨</span>';
-    button.style.top = `${this.settings.floatingButton?.top ?? 82}px`;
-    button.style.right = `${this.settings.floatingButton?.right ?? 22}px`;
-    document.body.appendChild(button);
-
-    let dragging = false;
-    let moved = false;
-    let startX = 0;
-    let startY = 0;
-    let startTop = 0;
-    let startRight = 0;
-
-    const moveButton = (event) => {
-      if (!dragging) return;
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
-
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const nextTop = Math.max(12, Math.min(height - 58, startTop + dy));
-      const nextRight = Math.max(12, Math.min(width - 58, startRight - dx));
-      button.style.top = `${nextTop}px`;
-      button.style.right = `${nextRight}px`;
-    };
-
-    const endDrag = async () => {
-      if (!dragging) return;
-      dragging = false;
-      button.classList.remove('is-dragging');
-      document.removeEventListener('pointermove', moveButton);
-      document.removeEventListener('pointerup', endDrag);
-      this.settings.floatingButton = {
-        top: Math.round(parseFloat(button.style.top) || 82),
-        right: Math.round(parseFloat(button.style.right) || 22),
-      };
-      await this.saveData(this.settings);
-    };
-
-    button.addEventListener('pointerdown', (event) => {
-      dragging = true;
-      moved = false;
-      startX = event.clientX;
-      startY = event.clientY;
-      startTop = parseFloat(button.style.top) || 82;
-      startRight = parseFloat(button.style.right) || 22;
-      button.classList.add('is-dragging');
-      document.addEventListener('pointermove', moveButton);
-      document.addEventListener('pointerup', endDrag);
-    });
-
-    button.addEventListener('click', async () => {
-      if (moved) return;
+    button.setAttribute('aria-label', 'Gentle Theme Studio 快速设置');
+    button.title = 'Gentle Theme Studio 快速设置';
+    setIcon(button, 'palette');
+    button.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       this.settings.drawerOpen = !this.settings.drawerOpen;
       await this.saveData(this.settings);
       this.renderDrawer();
+      this.updateTopActionState();
     });
+    target.appendChild(button);
+    this.updateTopActionState();
+  }
 
-    if (this.settings.drawerOpen) {
-      this.renderDrawer();
-    }
+  updateTopActionState() {
+    const button = document.getElementById(TOP_ACTION_ID);
+    if (!button) return;
+    button.classList.toggle('is-active', Boolean(this.settings.drawerOpen));
+    button.setAttribute('aria-pressed', String(Boolean(this.settings.drawerOpen)));
+  }
+
+  removeTopAction() {
+    const button = document.getElementById(TOP_ACTION_ID);
+    if (button) button.remove();
   }
 
   removeFloatingControls() {
-    const button = document.getElementById(FLOATING_BUTTON_ID);
+    const button = document.getElementById('gentle-theme-studio-floating-button');
     if (button) button.remove();
-    const drawer = document.getElementById(DRAWER_ID);
+    const drawer = document.getElementById('gentle-theme-studio-drawer');
     if (drawer) drawer.remove();
   }
 
   renderDrawer() {
     const existing = document.getElementById(DRAWER_ID);
     if (existing) existing.remove();
+    this.updateTopActionState();
     if (!this.settings.drawerOpen) return;
 
     const drawer = document.createElement('aside');
@@ -1447,7 +1368,7 @@ ${selector} .markdown-preview-view pre {
 
     const header = drawer.createDiv({ cls: 'gts-drawer-header' });
     const title = header.createDiv();
-    title.createDiv({ cls: 'gts-drawer-eyebrow', text: 'Obsidian 视觉工坊' });
+    title.createDiv({ cls: 'gts-drawer-eyebrow', text: '实时预览' });
     title.createEl('h2', { text: 'Gentle Theme Studio' });
     const close = header.createEl('button', {
       cls: 'gts-drawer-close',
@@ -1695,17 +1616,6 @@ class GentleThemeStudioSettingTab extends PluginSettingTab {
           if (this.plugin.settings.accentPreset === 'custom') await this.plugin.saveSettings();
         }));
 
-    new Setting(containerEl)
-      .setName('作用范围')
-      .setDesc('只想美化编辑/阅读区时，可以避免影响侧边栏。')
-      .addDropdown(dropdown => dropdown
-        .addOption('all', '编辑区 + Obsidian 界面')
-        .addOption('editor', '只作用于编辑/阅读区')
-        .setValue(this.plugin.settings.styleScope)
-        .onChange(async value => {
-          this.plugin.settings.styleScope = value;
-          await this.plugin.saveSettings();
-        }));
   }
 
   renderTuning(containerEl) {
@@ -1716,15 +1626,6 @@ class GentleThemeStudioSettingTab extends PluginSettingTab {
     this.addSlider(containerEl, '段落间距', 'em', 0.2, 1.6, 0.1, 'paragraphGap');
     this.addSlider(containerEl, '标题粗细', '', 500, 850, 10, 'headingWeight');
 
-    new Setting(containerEl)
-      .setName('柔化侧边栏')
-      .setDesc('让文件列表、标签页等区域跟随当前风格方案。')
-      .addToggle(toggle => toggle
-        .setValue(this.plugin.settings.softenSidebars)
-        .onChange(async value => {
-          this.plugin.settings.softenSidebars = value;
-          await this.plugin.saveSettings();
-        }));
   }
 
   addSlider(containerEl, name, unit, min, max, step, key) {
